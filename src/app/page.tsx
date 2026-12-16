@@ -102,7 +102,7 @@ export default function Home() {
         </Column>
       </Column>
       <RevealFx className="portfolio-reveal" translateY="16" delay={0.6}>
-        <Projects range={[1, 1]} />
+        <Projects range={[1, 1]} visibility="public" />
       </RevealFx>
       {routes["/blog"] && (
         <Column fillWidth gap="24" marginBottom="l">
@@ -116,7 +116,7 @@ export default function Home() {
               </Heading>
             </Row>
             <Row flex={3} paddingX="20">
-              <Posts range={[1, 2]} columns="2" />
+              <Posts range={[1, 2]} columns="2" thumbnail direction="column" />
             </Row>
           </Row>
           <Row fillWidth paddingLeft="64" horizontal="end">
@@ -125,8 +125,19 @@ export default function Home() {
         </Column>
       )}
       <RevealFx className="portfolio-reveal" translateY="16" delay={0.8}>
-        <Projects range={[2]} />
+        <Projects range={[2]} visibility="public" />
       </RevealFx>
+      <Column fillWidth gap="24" paddingX="l" marginBottom="l">
+        <Row fillWidth vertical="center" wrap gap="12">
+          <Heading as="h2" variant="display-strong-xs">Private projects</Heading>
+          <Row flex={1} horizontal="end">
+            <Button href="/work#private-projects" variant="secondary" size="s" arrowIcon>View all</Button>
+          </Row>
+        </Row>
+        <RevealFx className="portfolio-reveal" translateY="12" delay={0.2}>
+          <Projects visibility="private" range={[1, 2]} />
+        </RevealFx>
+      </Column>
       <Mailchimp />
     </Column>
   );

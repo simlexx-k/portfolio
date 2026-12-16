@@ -48,7 +48,7 @@ export async function generateMetadata({
     title: post.metadata.title,
     description: post.metadata.summary,
     baseURL: baseURL,
-    image: post.metadata.image || `/api/og/generate?title=${post.metadata.title}`,
+    image: post.metadata.image || `/api/og/generate?title=${encodeURIComponent(post.metadata.title)}`,
     path: `${blog.path}/${post.slug}`,
   });
 }
@@ -113,7 +113,7 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
           {post.metadata.image && (
             <Media
               src={post.metadata.image}
-              alt={post.metadata.title}
+              alt={post.metadata.imageAlt || post.metadata.title}
               aspectRatio="16/9"
               priority
               sizes="(min-width: 768px) 100vw, 768px"

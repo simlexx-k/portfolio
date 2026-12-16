@@ -7,10 +7,11 @@ import { person } from "@/resources";
 interface PostProps {
   post: any;
   thumbnail: boolean;
+  priority?: boolean;
   direction?: "row" | "column";
 }
 
-export default function Post({ post, thumbnail, direction }: PostProps) {
+export default function Post({ post, thumbnail, direction, priority = false }: PostProps) {
   return (
     <Card
       fillWidth
@@ -27,19 +28,19 @@ export default function Post({ post, thumbnail, direction }: PostProps) {
     >
       {post.metadata.image && thumbnail && (
         <Media
-          priority
+          priority={priority}
           sizes="(max-width: 768px) 100vw, 640px"
           border="neutral-alpha-weak"
           cursor="interactive"
           radius="l"
           src={post.metadata.image}
-          alt={"Thumbnail of " + post.metadata.title}
+          alt={post.metadata.imageAlt || post.metadata.title}
           aspectRatio="16 / 9"
         />
       )}
       <Row fillWidth>
         <Column maxWidth={28} paddingY="24" paddingX="l" gap="20" vertical="center">
-          <Row gap="24" vertical="center">
+          <Row gap="12" vertical="center" wrap>
             <Row vertical="center" gap="16">
               <Avatar src={person.avatar} size="s" />
               <Text variant="label-default-s">{person.name}</Text>
@@ -51,6 +52,11 @@ export default function Post({ post, thumbnail, direction }: PostProps) {
           <Text variant="heading-strong-l" wrap="balance">
             {post.metadata.title}
           </Text>
+          {post.metadata.summary && (
+            <Text variant="body-default-s" onBackground="neutral-weak">
+              {post.metadata.summary}
+            </Text>
+          )}
           {post.metadata.tag && (
             <Text variant="label-strong-s" onBackground="neutral-weak">
               {post.metadata.tag}

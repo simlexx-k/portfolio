@@ -1,0 +1,28 @@
+---
+title: "Two GPUs, one research question: scaling training responsibly"
+publishedAt: "2026-12-17"
+summary: "What recent PyTorch distributed-training improvements mean for compact models, reproducibility and multi-GPU experiments."
+tag: "ML systems"
+image: "/images/blog/distributed-training-small-models/cover.webp"
+imageAlt: "Two identical model workers with independent batches and shared gradient synchronization."
+---
+
+If one GPU trains a model in an hour, two GPUs do not necessarily train it in half an hour. Parallel training introduces synchronization, potentially changes the optimization problem, and makes data loading and communication important. The right strategy depends on whether the goal is shorter training time, larger models or more experiments.
+
+## Recent PyTorch advances
+
+[PyTorch 2.15](https://pytorch.org/blog/pytorch-2-15-release-blog/), announced in October 2026, highlights continued improvements in distributed training, including communication and overlap across parts of the training stack. These changes matter most when a workload would otherwise spend a significant fraction of its time waiting on synchronization. Their impact depends on the hardware topology and model.
+
+Distributed Data Parallel replicates a model across GPUs, assigns different samples to each worker and synchronizes gradients. Fully sharded approaches distribute model state to make larger models fit in aggregate memory. Pipeline parallelism partitions computation across stages. These strategies solve different resource bottlenecks, and none is automatically best for a small neural network.
+
+## RetinaVessel AI as an experiment
+
+The compact model in [RetinaVessel AI](/work/retinavessel-ai) is deliberately lightweight. With a model of this size, the communication overhead of two GPUs might outweigh the gains from extra compute. For a research project with three independent seeds, running independent experiments on separate devices may yield better total experiment throughput than distributing one run.
+
+A fair scaling trial would fix train, validation and test partitions and compare one GPU with two using the same effective global batch size, optimization schedule and stopping policy. Record wall-clock time, samples per second, memory and evaluation metrics. Also record initialization, device-to-device transfer and data-loading time.
+
+## Distributed is not the same as decentralized
+
+Federated learning or swarm-style approaches introduce a different question: can independent participants improve a shared model without exchanging raw data? A dual-GPU machine is not in itself a federated or swarm learning system. Such a study would need independent data partitions, a defined aggregation protocol, communication assumptions and privacy and governance evaluation.
+
+The aim is reproducibility and better use of compute rather than simply saying the model is distributed. For this project, I would start with a controlled data-parallel benchmark and independent seed scheduling before committing to a more complex distributed architecture.

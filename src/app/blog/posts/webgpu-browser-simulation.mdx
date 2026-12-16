@@ -1,0 +1,30 @@
+---
+title: "WebGPU and the future of browser-based simulation"
+publishedAt: "2026-12-17"
+summary: "GPU compute, rendering portability and deterministic simulation lessons for RotorFrontier."
+tag: "Graphics & simulation"
+image: "/images/blog/webgpu-browser-simulation/cover.webp"
+imageAlt: "Diagram of independent simulation ticks feeding a GPU render pipeline."
+---
+
+Browser games and simulations have traditionally depended on WebGL to render scenes while doing much of their state management on the CPU. WebGPU introduces a more modern graphics and compute interface. For scientific visualizations and interactive simulations, it opens interesting opportunities without requiring a standalone desktop installation.
+
+## The browser landscape has changed
+
+In November 2025, [web.dev reported WebGPU support across the major browser families](https://web.dev/blog/webgpu-supported-major-browsers). This broadens the potential audience, although support for specific devices, operating systems, drivers and GPU features still varies. An application must check the adapter and required capabilities rather than assume that a particular browser version guarantees compatibility.
+
+WebGPU compute shaders can be particularly useful for large batches of independent operations, such as particle systems or some terrain transformations. Its explicit pipeline and resource model can also reduce certain kinds of rendering overhead. It is not a magic performance switch: excessive buffer transfers, synchronization or shader complexity can consume the gains.
+
+## Applying the idea to RotorFrontier
+
+[RotorFrontier](/work/rotorfrontier) is an original helicopter simulation project. Its [architecture notes](https://github.com/simlexx-k/rotorfrontier/blob/main/docs/ARCHITECTURE.md) separate simulation concerns from rendering. That separation is essential for exploring a new renderer.
+
+A flight state update should not become faster or slower simply because the display switches from 30 to 120 Hz. I would keep the simulation on a fixed timestep where practical, interpolate visual transforms and let rendering operate independently. WebGPU could be evaluated for particle effects, terrain shading or other render-side workloads before changing core simulation logic.
+
+A WebGL fallback should preserve the fundamental experience on unsupported devices. Feature detection, sensible quality presets and a recoverable device-loss path are just as important as visual richness.
+
+## What to measure
+
+I would test an identical flight route, scene configuration and input replay on a representative set of devices. Useful metrics include frame-time percentiles, main-thread time, GPU memory, loading time and the cost of updating dynamic geometry. A stable average can hide visible stutter, so the distribution matters.
+
+The broader lesson is that modern browser graphics are not simply about more effects. They offer the chance to make ambitious web simulations accessible, but only when the engineering remains modular and performance is measured honestly.

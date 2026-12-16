@@ -1,4 +1,4 @@
-import { Column, Heading, Meta, Schema } from "@once-ui-system/core";
+import { Column, Heading, Meta, Schema, Text, RevealFx } from "@once-ui-system/core";
 import { Mailchimp } from "@/components";
 import { Posts } from "@/components/blog/Posts";
 import { baseURL, blog, person, newsletter } from "@/resources";
@@ -32,14 +32,19 @@ export default function Blog() {
       <Heading marginBottom="l" variant="heading-strong-xl" marginLeft="24">
         {blog.title}
       </Heading>
-      <Column fillWidth flex={1} gap="40">
-        <Posts range={[1, 1]} thumbnail />
+      <Text variant="body-default-m" onBackground="neutral-weak" marginLeft="24" marginBottom="24">
+        {blog.description}
+      </Text>
+      <Column fillWidth flex={1} gap="24">
+        <RevealFx className="portfolio-reveal" translateY="12">
+          <Posts range={[1, 1]} thumbnail />
+        </RevealFx>
         <Posts range={[2, 3]} columns="2" thumbnail direction="column" />
         <Mailchimp marginBottom="l" />
         <Heading as="h2" variant="heading-strong-xl" marginLeft="l">
-          Earlier posts
+          More articles
         </Heading>
-        <Posts range={[4]} columns="2" />
+        <Posts range={[4]} columns="2" thumbnail direction="column" />
       </Column>
     </Column>
   );
