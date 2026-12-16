@@ -19,7 +19,8 @@ Open http://localhost:3000. Use Node.js 22 LTS or later.
 - `src/resources/content.tsx`: biography, experience, skills, social links and navigation labels.
 - `src/resources/once-ui.config.ts`: theme and active routes.
 - `src/app/work/projects/*.mdx`: case studies. Use title, publishedAt, summary, tag, and optional link/images.
-- `src/resources/custom.css`: portfolio-specific styling.
+- `src/resources/custom.css`: minimal style overrides and reduced-motion support; the original Once UI theme and animations are preserved.
+- [Project visuals](docs/project-visuals.md): sources, carousel assets and regeneration instructions.
 - `public/images/avatar.jpg`: replace the initials mark with an approved headshot if desired.
 - `public/images/og/home.jpg`: branded share image.
 

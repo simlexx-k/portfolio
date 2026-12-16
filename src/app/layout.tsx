@@ -113,7 +113,7 @@ export default async function RootLayout({
           padding="0"
           horizontal="center"
         >
-          <RevealFx fill position="absolute">
+          <RevealFx className="portfolio-reveal" fill position="absolute">
             <Background
               mask={{
                 x: effects.mask.x,

@@ -1,4 +1,5 @@
 import { About, Blog, Gallery, Home, Newsletter, Person, Social, Work } from "@/types";
+import { Line, Row, Text } from "@once-ui-system/core";
 
 const person: Person = {
   firstName: "Simon",
@@ -33,10 +34,19 @@ const home: Home = {
   headline: "From research to real-world data systems.",
   featured: {
     display: true,
-    title: "Featured research · RetinaVessel AI",
+    title: (
+      <Row gap="12" vertical="center">
+        <strong>RetinaVessel AI</strong>
+        <Line background="brand-alpha-strong" vert height="20" />
+        <Text marginRight="4" onBackground="brand-medium">Featured research</Text>
+      </Row>
+    ),
     href: "/work/retinavessel-ai",
   },
-  subline: "I build reproducible machine learning pipelines, intelligent applications and data systems for practical problems in healthcare, agriculture and education.",
+  subline: (
+    <>I&apos;m Simon Kosgei, an applied data scientist and ML systems engineer.
+      I build reproducible AI and data systems for healthcare, agriculture and education.</>
+  ),
 };
 
 const about: About = {
@@ -44,7 +54,7 @@ const about: About = {
   label: "About",
   title: `About – ${person.name}`,
   description: "Data science undergraduate at the Open University of Kenya with a background in education and applied software engineering.",
-  tableOfContent: { display: false, subItems: false },
+  tableOfContent: { display: true, subItems: false },
   avatar: { display: true },
   calendar: { display: false, link: "" },
   intro: {

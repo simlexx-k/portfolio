@@ -27,13 +27,14 @@ export function Projects({ range, exclude }: ProjectsProps) {
     : sortedProjects;
 
   return (
-    <Column fillWidth gap="16" marginBottom="40" paddingX="0">
+    <Column fillWidth gap="xl" marginBottom="40" paddingX="l">
       {displayedProjects.map((post, index) => (
         <ProjectCard
           priority={index < 2}
           key={post.slug}
           href={`/work/${post.slug}`}
           images={post.metadata.images}
+          imageAlts={post.metadata.imageAlts}
           title={post.metadata.title}
           tag={post.metadata.tag}
           description={post.metadata.summary}
