@@ -123,16 +123,16 @@ const about: About = {
 
 const blog: Blog = {
   path: "/blog",
-  label: "Research",
-  title: "Research notes",
-  description: "Technical notes on reliable and efficient machine learning.",
+  label: "Blog",
+  title: "Research and technology",
+  description: "Technical essays on recent advances in applied AI, geospatial analytics, education technology and data systems.",
 };
 
 const work: Work = {
   path: "/work",
   label: "Projects",
   title: "Selected work",
-  description: "Public research, applied AI and software engineering projects by Simon Kosgei.",
+  description: "Public research and selected private case studies in applied AI and software engineering by Simon Kosgei.",
 };
 
 const gallery: Gallery = {

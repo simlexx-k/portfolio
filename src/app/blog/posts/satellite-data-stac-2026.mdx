@@ -1,0 +1,30 @@
+---
+title: "From satellite catalogs to trustworthy farm intelligence"
+publishedAt: "2026-12-17"
+summary: "The 2026 Copernicus STAC transition and what it means for geospatial agricultural applications."
+tag: "Geospatial analytics"
+image: "/images/blog/satellite-data-stac-2026/cover.webp"
+imageAlt: "Conceptual map of farm polygons, satellite scene catalog and a separate raster-processing path."
+---
+
+Satellite imagery promises powerful agricultural applications, but a map with a colorful overlay can easily give a false impression of precision. Good farm intelligence begins with knowing what the data represents, how it was produced and whether it can support the decision at hand.
+
+## A practical change in the Copernicus ecosystem
+
+On 16 October 2026, the Copernicus Data Space Ecosystem [announced a new STAC catalog endpoint](https://dataspace.copernicus.eu/news/2026-10-16-new-sfeos-stac-catalogue-endpoint). The transition keeps the existing endpoint available alongside the new service until January 12, 2027, according to the announcement. The [STAC documentation](https://documentation.v1.dataspace.copernicus.eu/APIs/STAC.html) explains how spatial and temporal searches expose scene metadata and assets through a standard catalog interface.
+
+A farm platform can search for acquisitions intersecting a field polygon, identify acquisition dates and filter by relevant quality metadata. Standardization reduces the amount of provider-specific glue code; it does not remove the need to verify catalog responses or changes in collection schemas.
+
+## TerraPulse and the processing boundary
+
+[TerraPulse](/work/terrapulse) is a private farm-intelligence project combining mapped fields with scene discovery and scouting workflows. Its current MVP can discover Sentinel scenes from the public Copernicus catalog. This is different from processing calibrated imagery into validated field-level measurements.
+
+For example, a Sentinel-2 vegetation index requires appropriately processed red and near-infrared reflectance, consistent masking and careful treatment of spatial resolution. Catalog metadata alone cannot produce an NDVI measurement. Sentinel-1 radar observations are also influenced by acquisition geometry, surface properties and processing choices. These distinctions should be visible in the product.
+
+## Designing for evidence
+
+I would isolate the catalog adapter from the rest of the application, define clear timeout and retry behavior, and contract-test migrated queries using fixed spatial and temporal fixtures. A derived raster should carry its collection, acquisition time, processing method, quality mask and units. Field statistics should record the valid pixel count and missing-data fraction, rather than silently filling cloudy areas with an attractive color.
+
+A useful scouting alert could combine observations from multiple dates and encourage inspection instead of declaring a crop diagnosis. Field-level measurements and notes can then help assess whether a remote signal is meaningful.
+
+For a Kenya-first product, reliable provenance and graceful operation under intermittent connectivity matter as much as map aesthetics. Satellite intelligence is most valuable when it makes uncertainty legible.

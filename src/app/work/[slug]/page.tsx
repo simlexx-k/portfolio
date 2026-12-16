@@ -100,6 +100,9 @@ export default async function Project({
           {post.metadata.publishedAt && formatDate(post.metadata.publishedAt)}
         </Text>
         <Heading variant="display-strong-m">{post.metadata.title}</Heading>
+        {post.metadata.visibility === "private" && (
+          <Text variant="label-strong-s" onBackground="brand-weak">Private project · {post.metadata.tag}</Text>
+        )}
       </Column>
       <Row marginBottom="32" horizontal="center">
         <Row gap="16" vertical="center">
@@ -139,7 +142,7 @@ export default async function Project({
         <Heading as="h2" variant="heading-strong-xl" marginBottom="24">
           Related projects
         </Heading>
-        <Projects exclude={[post.slug]} />
+        <Projects exclude={[post.slug]} range={[1, 2]} visibility={post.metadata.visibility} />
       </Column>
       <ScrollToHash />
     </Column>

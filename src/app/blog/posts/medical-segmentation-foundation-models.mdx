@@ -1,0 +1,29 @@
+---
+title: "Medical foundation models meet lightweight retinal segmentation"
+publishedAt: "2026-12-17"
+summary: "What MedSAM2 and parameter-efficient adaptation mean for the next generation of retinal vessel research."
+tag: "Medical AI"
+image: "/images/blog/medical-segmentation-foundation-models/cover.webp"
+imageAlt: "Illustration comparing broad medical representations with specialized retinal vessel masks."
+featured: true
+---
+
+A medical segmentation model should not be judged only by its ability to draw a convincing mask. The question is whether it captures the clinically relevant structures reliably across acquisition conditions, datasets and devices. Retinal blood vessels are a particularly revealing example: thin branches can disappear even when an overall overlap score looks respectable.
+
+## A changing research landscape
+
+The 2025 [MedSAM2 preprint](https://arxiv.org/abs/2504.03600) extends promptable segmentation to three-dimensional medical images and video. Its appeal is flexibility: instead of training a completely separate network for every task, researchers can start from a broadly trained model and provide task-specific guidance. More recently, [PE-MedSAM2 (September 2026)](https://pubmed.ncbi.nlm.nih.gov/42704794/) explored parameter-efficient adaptation of that approach.
+
+These are important directions, but neither eliminates the need for task-specific validation. A model trained across diverse organs may still struggle with the extremely narrow structures in a fundus photograph. A prompt-based task and a fully automatic vessel-mapping task also solve different problems.
+
+## The RetinaVessel AI perspective
+
+My [RetinaVessel AI](/work/retinavessel-ai) research takes a complementary approach. Its compact Lite U-Net contains 236,156 parameters, with an approximately 1 MB checkpoint for the published seed-42 model. The degradation-trained configuration achieved three-seed mean Dice scores of 0.8110 on FIVES, 0.7498 on HRF and 0.7168 on CHASE_DB1, with the external datasets evaluated without fine-tuning. The [release model card](https://github.com/simlexx-k/retinavessel-ai/blob/main/docs/model_card_v1.0.1.md) records the evaluation boundaries.
+
+A useful follow-up study would compare a frozen medical foundation model, a lightly adapted model, and the compact supervised baseline. Each should use the same test images, predefined preprocessing and threshold rules. Alongside Dice, I would examine vessel recall, thin-branch continuity, memory use and end-to-end inference time.
+
+## Where I would go next
+
+Foundation models may be valuable as teachers for knowledge distillation or as tools for generating candidate annotations that experts review. A lightweight student could then remain the deployment target. I would not treat pseudo-labels as ground truth or transfer any clinical claims from the teacher model.
+
+The research opportunity is to combine broad representation learning with careful, reproducible small-model engineering. RetinaVessel AI remains a research system, not a clinically validated diagnostic device.

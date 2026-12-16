@@ -14,6 +14,9 @@ type Metadata = {
   publishedAt: string;
   summary: string;
   image?: string;
+  imageAlt?: string;
+  visibility: "public" | "private";
+  featured: boolean;
   images: string[];
   imageAlts: string[];
   tag?: string;
@@ -39,16 +42,22 @@ function readMDXFile(filePath: string) {
   const rawContent = fs.readFileSync(filePath, "utf-8");
   const { data, content } = matter(rawContent);
 
+  const visibility = data.visibility === "private" ? "private" : "public";
+
   const metadata: Metadata = {
     title: data.title || "",
     publishedAt: data.publishedAt,
     summary: data.summary || "",
     image: data.image || "",
+    imageAlt: data.imageAlt || "",
+    visibility,
+    featured: data.featured === true,
     images: data.images || [],
     imageAlts: data.imageAlts || [],
     tag: data.tag || "",
     team: data.team || [],
-    link: data.link || "",
+    // Private case studies must never render repository or external project links.
+    link: visibility === "private" ? "" : data.link || "",
   };
 
   return { metadata, content };

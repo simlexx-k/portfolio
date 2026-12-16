@@ -1,0 +1,30 @@
+---
+title: "Local-first classrooms: collaboration without a reliable connection"
+publishedAt: "2026-12-17"
+summary: "Automerge 3.0 and offline-first application design point toward more resilient digital teaching tools."
+tag: "Education technology"
+image: "/images/blog/local-first-learning-workspaces/cover.webp"
+imageAlt: "Conceptual teaching-board objects on two devices with asynchronous synchronization."
+---
+
+A classroom whiteboard should continue working when the internet fails. If opening a lesson, writing an equation or saving a board requires a round trip to a remote server, a network interruption becomes an interruption to teaching. Local-first software reverses that dependence by keeping critical interaction and data available on the device.
+
+## Why recent progress matters
+
+[Automerge 3.0](https://automerge.org/blog/automerge-3/), released in July 2025, reports a more than tenfold reduction in memory use for its document history engine in relevant workloads, while preserving the existing file format. This strengthens the case for evaluating conflict-free replicated data types in collaborative applications that need to merge independently authored changes.
+
+CRDTs can converge when replicas exchange compatible operations, but they do not automatically capture an application's business semantics. Interpreting two simultaneous object transformations, resolving a deletion versus an edit or deciding who may access a lesson requires explicit design. They are useful infrastructure, not a complete collaboration product.
+
+## Designing around Talamu
+
+[Talamu](/work/talamu) is a local-first teaching workspace for large touchscreens, smartboards and stylus-enabled devices. The working web milestone already supports local lesson storage, ink, multiple boards and export; its native Android foundation is also under development. The first responsibility is to protect this responsive local experience.
+
+For a collaboration experiment, I would represent logical board objects and intentional editing operations rather than continually synchronizing an entire bitmap. Large resources such as PDFs and images could be addressed independently, with references in the lesson structure. Synchronization should be asynchronous so that writing and moving on the board are never held hostage by networking.
+
+The [Android offline-first architecture guidance](https://developer.android.com/topic/architecture/data-layer/offline-first) provides another useful principle: the UI should react to a local data source while background work handles network reconciliation.
+
+## Testing the difficult cases
+
+I would test offline creation, device restart during editing, repeated sync requests, concurrent edits and deletion, large resource attachments and constrained storage. The experiment should also measure stylus response under load and verify that archived lesson packages can be restored.
+
+The objective is not to call every offline cache local-first. It is to ensure teachers retain access to their work and that adding collaboration does not make an already usable lesson workflow fragile.

@@ -1,0 +1,28 @@
+---
+title: "PostgreSQL 19 and the case for reliable school data systems"
+publishedAt: "2026-12-17"
+summary: "Recent database advances in maintenance, temporal integrity and read consistency through an education-systems lens."
+tag: "Data engineering"
+image: "/images/blog/postgresql-temporal-data-systems/cover.webp"
+imageAlt: "Timeline of enrollment validity periods alongside database and audit-log symbols."
+---
+
+School data systems are deceptively complex. A learner may change class, enroll temporarily, transfer, return or receive an amended record. A finance entry may need a correction rather than deletion. Even a small institution needs a trustworthy history, and a database should help protect that history rather than rely entirely on application code.
+
+## What is changing in PostgreSQL
+
+[PostgreSQL 19](https://www.postgresql.org/about/news/postgresql-19-released-3449/) was released on 19 November 2026. Its [release notes](https://www.postgresql.org/docs/19/release-19.html) describe new maintenance and replication-related capabilities, including concurrent table repacking and options for waiting on standby replay to support read-after-write behavior. These tools can help administrators balance availability and consistency, but they must be tested against real workloads; they do not replace backup, capacity planning or operational monitoring.
+
+An earlier release, [PostgreSQL 18](https://www.postgresql.org/docs/18/release-18.html), introduced temporal constraint capabilities. That is particularly relevant to applications in which the validity of a relationship changes over time.
+
+## Thinking about enrollment and financial records
+
+For a school platform such as [ShuleYangu](/work/shuleyangu), I would model a student's identity separately from time-bounded enrollment history. Enrollment records would refer to students and classes by stable identifiers. Effective dates provide an explicit way to distinguish current enrollment from historical enrollment. Where the business rules prohibit overlap, temporal integrity constraints or equivalent transactional safeguards can prevent contradictory records.
+
+Financial events deserve an append-oriented approach. A reversal should reference the source entry and preserve the correction's reason and timestamp. Transaction boundaries, idempotency keys and appropriate unique constraints can protect against accidental duplication when a mobile client retries a request.
+
+## Operational reliability is part of the product
+
+Schema migrations should be rehearsed with realistic but synthetic data. Backups are incomplete without restore drills and measured recovery times; replication is not a substitute for a point-in-time backup. Sensitive student information should be accessible only to authorized roles, and audit logs should avoid recording unnecessary personal data.
+
+Before upgrading a deployed system, I would evaluate extension compatibility, maintenance windows and rollback options. The goal is not to run the newest database for its own sake, but to use database features deliberately to keep a school system reliable, correct and maintainable.

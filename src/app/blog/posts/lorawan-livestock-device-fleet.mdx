@@ -1,0 +1,28 @@
+---
+title: "LoRaWAN in 2026: building livestock tracking that can scale"
+publishedAt: "2026-12-17"
+summary: "New device-provisioning standards and field-testing priorities for low-power agricultural IoT."
+tag: "IoT & embedded systems"
+image: "/images/blog/lorawan-livestock-device-fleet/cover.webp"
+imageAlt: "Illustration of livestock tag, farm gateway and mobile telemetry flow."
+---
+
+Livestock tracking is not simply attaching a GPS receiver to an animal. The hard part is balancing useful location updates with battery life, coverage, ruggedness, device registration and total cost. A prototype that reports every movement on a workbench may not be practical on a farm.
+
+## A maturing IoT ecosystem
+
+On 4 August 2026, the LoRa Alliance published [new specifications and connectivity guidance](https://resources.lora-alliance.org/lora-alliance-news/new-lora-alliance-standards-make-lorawan-deployments-faster-simpler-and-more-scalable). TS014 and TS018 target automated device setup, while TR016 expands technical guidance for connectivity. The Alliance's [February 2026 review](https://lora-alliance.org/lora-alliance-press-release/lorawan-enters-its-next-growth-phase-as-massive-iot-scales-globally/) also highlights the growing scale of low-power wide-area deployments.
+
+This infrastructure matters because managing a fleet manually is expensive. Consistent provisioning, secure device identities and a clear lifecycle can reduce enrollment mistakes and make maintenance more predictable. Actual support by a chosen device, network server and gateway must still be checked.
+
+## Chunga as a design problem
+
+[Chunga](/work/chunga) is my pre-prototype livestock technology initiative. Its concept connects low-power wearable tags, positioning, shared gateways and a farmer-facing application designed for intermittent connectivity. The present goal is feasibility and field testing, not a production service.
+
+GNSS and radio communication have different power budgets. A motion-aware reporting schedule could save energy when an animal is stationary, while more frequent reporting might be useful in carefully defined conditions. Small animals may need lightweight presence or activity devices instead of expecting every tag to contain independent satellite positioning hardware.
+
+## A meaningful first field test
+
+I would measure location fix success, message delivery, gateway coverage, battery consumption and enclosure durability across representative terrain and weather. Device weight, attachment comfort and animal welfare need particular attention. Coverage calculations must be validated outdoors, and any loss-of-contact indicator should distinguish missing telemetry from an actual observed movement.
+
+A device-management interface should track enrollment, battery state and last contact while minimizing exposure of farm locations and personal information. The next stage is a measured, small prototype trial, followed by cost and reliability analysis. That is a more credible foundation for a livestock IoT product than an elaborate dashboard with untested connectivity assumptions.

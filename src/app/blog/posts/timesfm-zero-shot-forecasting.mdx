@@ -1,0 +1,28 @@
+---
+title: "What TimesFM-3 means for forecasting under data scarcity"
+publishedAt: "2026-12-17"
+summary: "A zero-shot foundation model is a useful challenger, but temporal validation and clean data still come first."
+tag: "Time series & forecasting"
+image: "/images/blog/timesfm-zero-shot-forecasting/cover.webp"
+imageAlt: "Illustrative historical series, forecast origin and multiple candidate future horizons."
+---
+
+Many applied forecasting problems begin with a small, unevenly collected time series: disease reports by county, food prices by market, school enrollments or agricultural sensor readings. Large pretrained forecasting models offer a promising way to learn from broad patterns beyond a single dataset, but they cannot turn incomplete or misleading records into reliable forecasts by themselves.
+
+## A new multivariate foundation model
+
+On 31 August 2026, Google Research introduced [TimesFM-3](https://research.google/blog/timesfm-3-a-zero-shot-foundation-model-for-multivariate-forecasting/), a 330-million-parameter model designed for zero-shot multivariate forecasting, including covariate information. Its [public research repository](https://github.com/google-research/timesfm) provides further information about model access and licensing. The freely shared local weights have usage restrictions, so any commercial or production adoption requires checking the applicable terms.
+
+Zero-shot forecasting can be attractive when the target dataset is too small to justify training a large network. The important question is whether the transferred patterns genuinely improve predictions on unseen future periods, not whether the model appears impressive on a hand-picked time series.
+
+## A benchmark for Kenya-first research
+
+My earlier Tazari disease-surveillance research reinforced how easily missing county-months and inconsistent data definitions compromise modeling. In food-price forecasting, analogous problems arise from changing market coverage, incomplete price cycles and administrative revisions.
+
+I would compare TimesFM-3 with two transparent baselines: a seasonal-naive forecast and a supervised model using lag and calendar features. The comparison should use expanding-window backtests, aligned horizons and identical observations. Any covariate must be available at the forecast origin; incorporating information recorded after that date creates leakage.
+
+## Beyond the point forecast
+
+Forecasting quality should be evaluated by horizon, region and relevant regime changes. MAE provides an interpretable absolute error; a scaled score such as MASE can support cross-series comparisons where its denominator is valid. Prediction intervals should be checked for calibration rather than treated as reliable merely because they are produced by a large model.
+
+The first deliverable would be a versioned data audit and reproducible baseline, followed by a fair foundation-model comparison. The starting point is not model size. It is the integrity of the time axis, the meaning of each observation and an honest definition of what information was known at prediction time.

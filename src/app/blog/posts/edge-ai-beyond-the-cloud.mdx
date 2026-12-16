@@ -1,0 +1,28 @@
+---
+title: "Edge AI in 2026: from model files to useful devices"
+publishedAt: "2026-12-17"
+summary: "ExecuTorch, compact accelerators and a practical deployment checklist for agricultural and medical computer vision."
+tag: "Edge computing"
+image: "/images/blog/edge-ai-beyond-the-cloud/cover.webp"
+imageAlt: "Camera-to-edge-processor-to-prediction schematic for offline inference."
+---
+
+A model running in a notebook is not yet an edge application. The edge changes the problem: memory is limited, image inputs vary, power is finite and connectivity may be poor. The architecture must serve the people using the device rather than simply maximize accuracy on a workstation.
+
+## Recent progress
+
+[ExecuTorch 1.0](https://pytorch.org/blog/introducing-executorch-1-0/), announced in October 2025, marked a stable release of the PyTorch edge runtime, with deployment pathways for supported processor backends. In January 2026, Raspberry Pi announced the [AI HAT+ 2](https://www.raspberrypi.com/news/introducing-the-raspberry-pi-ai-hat-plus-2-generative-ai-on-raspberry-pi-5/), an accelerator aimed at making more on-device AI workloads practical on a Raspberry Pi 5. The important development is not simply that faster hardware exists. The ecosystem is improving the route from a trained model to a portable, executable artifact.
+
+Hardware support must still be verified for the actual graph. A runtime may support a particular accelerator while an individual operation falls back to the CPU. A quantized model may lose accuracy on underrepresented classes. Neither a fast accelerator nor a small file guarantees low latency for an entire camera-to-result workflow.
+
+## Two applications I am interested in
+
+[Maize Edge AI](/work/maize-edge-ai) investigates computer vision for crop disease research; local inference would be useful where field connectivity is unreliable. [RetinaVessel AI](/work/retinavessel-ai) explores compact segmentation for research images. Their inputs, failure consequences and evaluation schemes differ, but both benefit from measured efficiency.
+
+For either project I would compare a floating-point baseline against exported and quantized variants on the intended hardware, using independently held-out images. Measurements should include preprocessing, inference, postprocessing, peak memory, power and warm-versus-cold performance. Accuracy must be reported per relevant class or dataset, not just as a single aggregate.
+
+## Deployment is a system problem
+
+The application needs a predictable model version, a way to reject unsuitable inputs and clear behavior when the device is offline. A release should carry its evaluation results and a reproducible model hash. A smaller model that fails gracefully can be more valuable than a larger model that performs brilliantly under ideal conditions.
+
+My next milestone would be a device-specific benchmark, not a claim that the projects already run at a particular frame rate. In medical contexts, efficiency is only an engineering property; clinical validation remains a separate requirement.

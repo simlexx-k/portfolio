@@ -25,7 +25,7 @@ export function Posts({
   }
 
   const sortedBlogs = allBlogs.sort((a, b) => {
-    return new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime();
+    return Number(b.metadata.featured) - Number(a.metadata.featured) || new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime();
   });
 
   const displayedBlogs = range
@@ -36,8 +36,8 @@ export function Posts({
     <>
       {displayedBlogs.length > 0 && (
         <Grid columns={columns} s={{ columns: 1 }} fillWidth marginBottom="40" gap="16">
-          {displayedBlogs.map((post) => (
-            <Post key={post.slug} post={post} thumbnail={thumbnail} direction={direction} />
+          {displayedBlogs.map((post, index) => (
+            <Post key={post.slug} post={post} thumbnail={thumbnail} direction={direction} priority={index === 0 && range?.[0] === 1 && columns === "1"} />
           ))}
         </Grid>
       )}
