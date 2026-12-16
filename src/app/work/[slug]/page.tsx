@@ -8,7 +8,7 @@ import {
   Column,
   Flex,
   Heading,
-  Media,
+  Carousel,
   Text,
   SmartLink,
   Row,
@@ -120,7 +120,16 @@ export default async function Project({
       </Row>
       {post.metadata.link && <Button href={post.metadata.link} variant="secondary" arrowIcon>View project source</Button>}
       {post.metadata.images.length > 0 && (
-        <Media priority aspectRatio="16 / 9" radius="m" alt="image" src={post.metadata.images[0]} />
+        <Carousel
+          priority
+          className="portfolio-carousel"
+          aspectRatio="16 / 9"
+          sizes="(max-width: 960px) 100vw, 960px"
+          items={post.metadata.images.map((image, index) => ({
+            slide: image,
+            alt: post.metadata.imageAlts[index] || post.metadata.title,
+          }))}
+        />
       )}
       <Column style={{ margin: "auto" }} as="article" maxWidth="xs">
         <CustomMDX source={post.content} />
