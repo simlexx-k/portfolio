@@ -1,0 +1,24 @@
+---
+title: "Maize Edge AI"
+publishedAt: "2026-12-17"
+summary: "A reproducible study of lightweight maize disease recognition under controlled-to-field domain shift, with data audits and an edge-device evaluation plan."
+tag: "Agricultural AI · Research in progress"
+link: "https://github.com/simlexx-k/maize-edge-ai"
+---
+
+## Problem
+
+Models trained on controlled photographs may perform differently when deployed on real farms. The research asks whether compact classifiers can generalize to field images under realistic resource constraints.
+
+## Approach
+
+- Audit PlantVillage and PlantDoc data, labels, and duplicate candidates.
+- Group related photographs to reduce leakage between partitions.
+- Establish a reproducible MobileNetV3-Small training and cross-domain evaluation procedure.
+- Document experiment provenance and reserve held-out data for final evaluation.
+
+## Current status
+
+The repository establishes the data and experiment foundation. Field-domain performance and target-hardware latency, memory, energy and storage must be measured before claiming edge readiness. This is a research benchmark, not an operational agricultural disease detector.
+
+[Read the study repository](https://github.com/simlexx-k/maize-edge-ai)

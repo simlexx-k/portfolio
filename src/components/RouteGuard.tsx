@@ -76,6 +76,12 @@ const RouteGuard: React.FC<RouteGuardProps> = ({ children }) => {
     }
   };
 
+  const enabled = pathname && (pathname in routes
+    ? routes[pathname as keyof typeof routes]
+    : (["/blog", "/work"] as const).some(route => pathname.startsWith(route + "/") && routes[route]));
+  if (!enabled) return <NotFound />;
+  if (!protectedRoutes[pathname as keyof typeof protectedRoutes]) return <>{children}</>;
+
   if (loading) {
     return (
       <Flex fillWidth paddingY="128" horizontal="center">

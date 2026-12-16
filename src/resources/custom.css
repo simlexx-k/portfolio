@@ -1,54 +1,43 @@
-/* :root {
-  /*
-  /* Example setup for custom colors */
-/* Generate at: https://once-ui.com/customize */
-/*
-  --scheme-brand-100: #08002f;
-  --scheme-brand-200:  #04025c;
-  --scheme-brand-300:  #1f398e;
-  --scheme-brand-400:  #3856ae;
-  --scheme-brand-500:  #5071cc;
-  --scheme-brand-600:  #6f94f1;
-  --scheme-brand-700:  #8db3ff;
-  --scheme-brand-800:  #b2dbff;
-  --scheme-brand-900:  #bfe8ff;
-  --scheme-brand-1000: #ccf6ff;
-  --scheme-brand-1100: #d2fcff;
-  --scheme-brand-1200: #d2fcff;
-  --scheme-brand-600-10: rgba(111,148,241,0.1);
-  --scheme-brand-600-30: rgba(111,148,241,0.3);
-  --scheme-brand-600-50: rgba(111,148,241,0.5);
-
-  --scheme-accent-100:  #030b10;
-  --scheme-accent-200:  #0d181d;
-  --scheme-accent-300:  #364248;
-  --scheme-accent-400:  #505d64;
-  --scheme-accent-500:  #69777e;
-  --scheme-accent-600:  #8a989f;
-  --scheme-accent-700:  #a8b7bf;
-  --scheme-accent-800:  #c8d7df;
-  --scheme-accent-900:  #d5e4ec;
-  --scheme-accent-1000: #e2f1f9;
-  --scheme-accent-1100: #e9f8ff;
-  --scheme-accent-1200: #efffff;
-  --scheme-accent-600-10: rgba(138,152,159,0.1);
-  --scheme-accent-600-30: rgba(138,152,159,0.3);
-  --scheme-accent-600-50: rgba(138,152,159,0.5);
-
-  --scheme-neutral-100:  #020b10;
-  --scheme-neutral-200:  #0b181d;
-  --scheme-neutral-300:  #344248;
-  --scheme-neutral-400:  #4f5d64;
-  --scheme-neutral-500:  #68777e;
-  --scheme-neutral-600:  #89989f;
-  --scheme-neutral-700:  #a7b7be;
-  --scheme-neutral-800:  #c7d7df;
-  --scheme-neutral-900:  #d4e4ec;
-  --scheme-neutral-1000: #e1f2f9;
-  --scheme-neutral-1100: #e7f8ff;
-  --scheme-neutral-1200: #eeffff;
-  --scheme-neutral-600-10: rgba(137,152,159,0.1);
-  --scheme-neutral-600-30: rgba(137,152,159,0.3);
-  --scheme-neutral-600-50: rgba(137,152,159,0.5);
-  /*
-}*/
+.portfolio-home {
+  width: min(100%, 960px);
+  margin: 0 auto;
+  padding: clamp(16px, 5vw, 64px) 0;
+  color: var(--neutral-on-background-strong);
+}
+.portfolio-hero { padding: clamp(12px, 3vw, 32px) 0 48px; }
+.portfolio-identity { display: flex; align-items: center; gap: 12px; margin-bottom: 42px; }
+.portfolio-identity div { display: grid; gap: 4px; }
+.portfolio-identity span:not(.portfolio-monogram) { color: var(--neutral-on-background-weak); font-size: 13px; }
+.portfolio-monogram {
+  display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px;
+  background: #0e3444; color: #8ce9ef; font-weight: 700; letter-spacing: -.06em;
+}
+.portfolio-role { color: var(--brand-on-background-strong); font-weight: 600; font-size: 14px; margin: 0 0 14px; }
+.portfolio-hero h1 { font-size: clamp(42px, 7.5vw, 82px); line-height: 1.03; letter-spacing: -.06em; max-width: 850px; margin: 0; font-weight: 700; text-wrap: balance; }
+.portfolio-subline { font-size: clamp(17px, 2.5vw, 21px); line-height: 1.65; max-width: 680px; color: var(--neutral-on-background-weak); margin: 22px 0 28px; }
+.portfolio-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.portfolio-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 18px; border: 1px solid var(--neutral-alpha-medium); border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; color: inherit; }
+.portfolio-button.primary { background: #13758b; color: white; border-color: #13758b; }
+.portfolio-button:hover, .portfolio-button:focus-visible { border-color: var(--brand-on-background-strong); text-decoration: underline; }
+.portfolio-focus { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--neutral-alpha-medium); margin-top: 48px; padding-top: 22px; gap: 18px; }
+.portfolio-focus div { display: grid; gap: 6px; }
+.portfolio-focus span { color: var(--neutral-on-background-weak); font-size: 13px; line-height: 1.5; }
+.portfolio-section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 0 0 20px; }
+.portfolio-section-heading h2, .portfolio-contact h2 { margin: 0; font-size: clamp(24px, 4vw, 34px); letter-spacing: -.035em; }
+.portfolio-section-heading a { font-size: 14px; color: var(--brand-on-background-strong); white-space: nowrap; }
+.portfolio-work > div:last-child { padding-inline: 0; }
+.portfolio-project { width: 100%; border: 1px solid var(--neutral-alpha-medium); border-radius: 14px; padding: clamp(20px, 4vw, 34px); background: var(--surface-background); }
+.portfolio-project h2 { margin: 0 0 10px; font-size: clamp(23px, 3.5vw, 32px); letter-spacing: -.035em; line-height: 1.2; }
+.portfolio-project .project-tag { display: inline-block; margin-bottom: 16px; font-size: 12px; font-weight: 600; color: var(--brand-on-background-strong); }
+.portfolio-project p { color: var(--neutral-on-background-weak); max-width: 700px; font-size: 16px; line-height: 1.65; margin: 0 0 20px; }
+.portfolio-project-links { display: flex; flex-wrap: wrap; gap: 18px; font-size: 14px; font-weight: 600; }
+.portfolio-project-links a { color: var(--brand-on-background-strong); }
+.portfolio-project-links a:hover { text-decoration: underline; }
+.portfolio-contact { border-top: 1px solid var(--neutral-alpha-medium); padding: 32px 0 0; }
+.portfolio-contact p { margin: 12px 0 20px; color: var(--neutral-on-background-weak); line-height: 1.6; }
+@media (max-width: 600px) {
+  .portfolio-focus { grid-template-columns: 1fr; gap: 16px; margin-top: 32px; }
+  .portfolio-identity { margin-bottom: 28px; }
+  .portfolio-hero { padding-bottom: 32px; }
+  .portfolio-actions { align-items: flex-start; }
+}

@@ -21,5 +21,5 @@ export default async function sitemap() {
     lastModified: new Date().toISOString().split("T")[0],
   }));
 
-  return [...routes, ...blogs, ...works];
+  return [...routes, ...(routesConfig["/blog"] ? blogs : []), ...(routesConfig["/work"] ? works : [])];
 }
