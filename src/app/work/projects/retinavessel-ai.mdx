@@ -1,0 +1,33 @@
+---
+title: "RetinaVessel AI"
+publishedAt: "2026-12-17"
+summary: "Final-year BSc research on robust and efficient retinal blood vessel segmentation. A reproducible Lite U-Net pipeline, cross-dataset evaluation and research inference application."
+tag: "Medical computer vision · Research release v1.0.1"
+link: "https://github.com/simlexx-k/retinavessel-ai"
+---
+
+## Research question
+
+Can a computationally efficient segmentation model preserve retinal vessel structure when fundus image quality varies?
+
+This final-year research compares a U-Net baseline with a compact depthwise-separable Lite U-Net and evaluates robustness to training-only image degradations. It combines reproducible data auditing, frozen evaluation protocols and a research inference application.
+
+## Results and evidence
+
+The preselected degradation-trained lightweight configuration, averaged across three seeds, achieved mean Dice of **0.8110 on FIVES**, **0.7498 on HRF**, and **0.7168 on CHASE_DB1**. External datasets were evaluated without fine-tuning.
+
+The attached seed-42 research checkpoint has 236,156 parameters and occupies approximately 1 MB. Its individual mean Dice scores were 0.8097, 0.7285 and 0.6856 respectively. These are different from the configuration-level averages.
+
+## Engineering
+
+- PyTorch segmentation training, reproducible splits and quality-aware evaluation.
+- FastAPI inference backend with model registry and native-resolution tiled prediction.
+- Next.js interface and Docker-based deployment for research demonstrations.
+
+## Limitations
+
+Thin-vessel recall remains limited; severe image degradation can cause failure. FIVES does not expose patient identifiers sufficient to verify patient-disjoint development splits. A compact checkpoint alone does not establish real-time edge-device performance.
+
+**Research only:** this project is not a diagnostic device, has not been clinically validated, and is not intended for patient-facing decisions.
+
+[Read the release model card](https://github.com/simlexx-k/retinavessel-ai/blob/main/docs/model_card_v1.0.1.md) · [Research release v1.0.1](https://github.com/simlexx-k/retinavessel-ai/releases/tag/v1.0.1)

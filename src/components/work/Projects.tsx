@@ -1,6 +1,7 @@
 import { getPosts } from "@/utils/utils";
 import { Column } from "@once-ui-system/core";
 import { ProjectCard } from "@/components";
+import { home } from "@/resources";
 
 interface ProjectsProps {
   range?: [number, number?];
@@ -16,7 +17,9 @@ export function Projects({ range, exclude }: ProjectsProps) {
   }
 
   const sortedProjects = allProjects.sort((a, b) => {
-    return new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime();
+    const aFeatured = home.featured.display && `/work/${a.slug}` === home.featured.href;
+    const bFeatured = home.featured.display && `/work/${b.slug}` === home.featured.href;
+    return Number(bFeatured) - Number(aFeatured) || new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime();
   });
 
   const displayedProjects = range
@@ -24,7 +27,7 @@ export function Projects({ range, exclude }: ProjectsProps) {
     : sortedProjects;
 
   return (
-    <Column fillWidth gap="xl" marginBottom="40" paddingX="l">
+    <Column fillWidth gap="16" marginBottom="40" paddingX="0">
       {displayedProjects.map((post, index) => (
         <ProjectCard
           priority={index < 2}
@@ -32,6 +35,7 @@ export function Projects({ range, exclude }: ProjectsProps) {
           href={`/work/${post.slug}`}
           images={post.metadata.images}
           title={post.metadata.title}
+          tag={post.metadata.tag}
           description={post.metadata.summary}
           content={post.content}
           avatars={post.metadata.team?.map((member) => ({ src: member.avatar })) || []}
